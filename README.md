@@ -1,74 +1,53 @@
-# fill-slippage-audit
+# Fill Slippage Audit
 
-Audit executed fills against strictly earlier or equal timestamp quote snapshots.
+A fill can look expensive simply because the quote used for comparison arrived after it. This tool reads a set of executions and quote snapshots, matches each fill to the latest quote at or before its timestamp, and calculates spread-side slippage. A missing or stale quote is a coverage problem, not a zero-cost fill.
 
-## Quick start
+## Try the reports
 
-Python 3.10+; no third-party dependencies.
+Run locally with Python 3.10 or newer; no packages or account setup are required.
 
-```bash
+```sh
 python tool.py example.json
+python tool.py scenario.json --html slippage-report.html
+python tool.py --quotes-csv quotes.csv --fills-csv fills.csv --html slippage-report.html
+```
+
+The little [JSON fixture](example.json) produces two matched fills and one stale quote:
+
+| Fill | Reference result | Cost |
+| --- | --- | ---: |
+| F1 | Fresh ask | 1.00 |
+| F2 | Fresh bid | 0.50 |
+| F3 | Stale | — |
+
+Aggregate cost is 1.50, or about 7.50 bps on matched reference notional. F3 is deliberately excluded from that figure.
+
+Open [the generated HTML example](example-report.html) in a browser after downloading it; GitHub's source view does not run the report. The larger scenario groups fills by venue-qualified instrument, order ID and side. Filter by matched/stale/missing or buy/sell, then inspect timestamps, quote age and individual prices. The evidence remains readable without JavaScript. All example data is synthetic.
+
+## What counts as a match?
+
+The reference is the best ask for buys and best bid for sells, not the midpoint. An exact price match has zero cost; a price improvement has negative cost. Bps are normalized against matched reference notional. The age cutoff defaults to 30 seconds (`max_age_seconds` in JSON or `--max-age-seconds` on the command line). Equal timestamps qualify, so pre-filter if your feed cannot establish event order at the same timestamp.
+
+The CSV adapter takes case-sensitive columns in any order:
+
+- Quotes: `symbol,timestamp,bid,ask`
+- Fills: `id,symbol,timestamp,side,quantity,price`, with optional `order_id`
+
+Use the same `symbol` string (e.g. `XNSE:ALPHA`) in both files. IDs must be unique, bid ≤ ask, and prices and quantities positive. Timestamps require an explicit timezone. Detailed output normalizes timestamps to UTC; decimals are serialized as strings. CSVs with duplicate, missing or unknown headers or ragged rows are rejected.
+
+```sh
+python tool.py scenario.json --detailed
+python tool.py --quotes-csv quotes.csv --fills-csv fills.csv --max-age-seconds 10 --fail-on-unmatched
+```
+
+Without the gate flag the command exits 0 for a completed audit, even when some quotes did not match. `--fail-on-unmatched` returns 1 when fresh reference coverage is incomplete; invalid input returns 2. Python callers can import `analyze(payload)`, or set `detailed=True` to keep the extra evidence.
+
+This compares fill prices with the quote-side reference, not total execution costs. Fees, market impact, FX and contract multipliers are outside its scope; combine only comparable currencies and multipliers. Keep reports with sensitive order IDs and prices local.
+
+## Tests and license
+
+```sh
 python -m unittest discover -v
 ```
 
-This repository includes a complete synthetic input fixture, so neither a broker
-account nor market data access is needed. Decimal results are JSON strings to
-retain their precision; counts and flags are ordinary JSON numbers/booleans.
-The command exits 2 on malformed input. Import `analyze(payload)` to use it in
-your own scripts.
-
-## Input and interpretation
-
-- Quotes: symbol, ISO-8601 timestamp with timezone, positive bid/ask, bid <= ask.
-- Fills: unique id, symbol, timestamp, BUY/SELL side, positive price and quantity.
-- `max_age_seconds` defaults to 30; stale or missing quote matches are retained and excluded from aggregate cost.
-- Use the contemporaneous **ask for buys** and **bid for sells** (not mid); signed cost = direction × (fill − reference) × quantity. Positive is adverse; bps are weighted by matched reference notionals.
-- Equal timestamps are allowed; if your venue cannot establish event order at equal timestamps, pre-filter those quotes. This measures spread-side slippage, not fees or market impact. Combine only like currencies and contract multipliers.
-
-## Example output highlights
-
-F1 cost 1.0; F2 cost 0.50; F3 stale and excluded.
-
-All data is synthetic. This is an engineering/diagnostic utility rather than
-a trading recommendation, execution system, or a promise of results. Check
-your source data, timestamps, units, and fee assumptions before relying on it.
-
-## License
-
-MIT.
-
-## Offline diagnostic report
-
-Open [the generated HTML example](example-report.html) after downloading
-the repository (GitHub's source viewer won't execute the report). The report
-includes coverage and weighted cost, grouped order summaries, and each fill's
-instrument, side, timestamp, reference bid/ask, age, match status, bps, and cost.
-Status and side filters work without a network connection, and the evidence
-table remains readable without JavaScript. The example mixes partial fills,
-favorable/unfavorable prices, an exact price match, stale quotes and a fill
-that precedes its first quote.
-
-```bash
-# JSON mode
-python tool.py scenario.json --html slippage-report.html
-# Flat CSV adapter (same synthetic data; BOM accepted)
-python tool.py --quotes-csv quotes.csv --fills-csv fills.csv --html slippage-report.html
-# CI: nonzero exit if any submitted fill lacks a fresh quote reference.
-python tool.py --quotes-csv quotes.csv --fills-csv fills.csv --max-age-seconds 10 --fail-on-unmatched
-# Optional richer JSON for downstream integrations
-python tool.py scenario.json --detailed
-```
-
-CSV columns (case-sensitive, order-independent):
-
-* Quotes: `symbol,timestamp,bid,ask`
-* Fills: `id,symbol,timestamp,side,quantity,price` and optional `order_id`
-
-Use a venue-qualified instrument key like `XNSE:ALPHA` and the same identifier
-in quote and fill files; matching is per exact symbol string. Prices and sizes
-are decimal strings. All output timestamps are normalized to UTC in detailed
-mode. The CLI never reads or writes broker accounts. CSV parser rejects
-duplicate/missing/unknown headers and ragged rows. Gate exit codes: 0 for
-completed or clean audit; 1 for unmatched coverage on request; 2 for invalid data.
-HTML reports include your supplied identifiers and prices, so keep sensitive
-reports local.
+MIT. See [LICENSE](LICENSE).
