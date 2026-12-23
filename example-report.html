@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fill slippage evidence report</title>
+    <style>
+    *{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#102437;font:15px/1.55 system-ui,sans-serif}main{max-width:1400px;margin:auto;padding:28px}header{background:#142f46;color:white;padding:36px 30px;border-radius:14px}h1{margin:0 0 6px;font-size:clamp(2rem,6vw,4rem);line-height:1.05}header p{max-width:920px;margin:7px 0}.eyebrow{letter-spacing:.13em;color:#bce4ea;font-weight:700;font-size:12px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:20px 0}.cards>div,section{background:white;border:1px solid #d3dfe5;border-radius:12px;padding:16px}.cards{background:none;border:0;padding:0}.cards strong{display:block;font-size:26px;margin-top:5px}.cards small,.sub{color:#42556a}section{margin-bottom:18px}h2{margin:0 0 5px}.tablebox{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:10px 9px;text-align:left;border-bottom:1px solid #d9e4e8;vertical-align:top;white-space:nowrap}th{background:#eef3f5;color:#132b3e}.badge{font-weight:700;border-radius:10px;padding:2px 7px;display:inline-block}.MATCHED{background:#dcf3ec;color:#125446}.STALE_QUOTE{background:#ffedce;color:#774308}.NO_PRIOR_QUOTE{background:#fce0e2;color:#8b1421}.filters{display:flex;gap:15px;align-items:center;flex-wrap:wrap;margin:12px 0}select{font:inherit;padding:5px;border-radius:6px;border:1px solid #526b80;background:white;color:#102437}:focus-visible{outline:3px solid #185db4;outline-offset:3px}.track{display:block;width:92px;height:6px;background:#e8eef2;margin-top:6px;border-radius:4px}.bar{display:block;height:100%;border-radius:4px}.adverse{background:#ad182e}.favorable{background:#137b69}footer{padding:12px;color:#42556a}[hidden]{display:none!important}@media(max-width:600px){main{padding:10px}header{padding:22px 17px}section{padding:12px}}
+    </style></head><body><main><header><p class="eyebrow">EXECUTION QUALITY • OFFLINE REPORT</p><h1>Fill slippage audit</h1><p>Spread-side reference matching. Positive cost is adverse; negative is price improvement. Stale and missing references are not priced.</p></header>
+    <section aria-label="Key metrics" class="cards"><div><b>Reference coverage</b><strong>6/9</strong><small>Matched / all fills</small></div>
+      <div><b>Matched net cost</b><strong>1.15</strong><small>Account currency units</small></div>
+      <div><b>Weighted slippage</b><strong>2.087 bps</strong><small>Matched reference notional</small></div>
+      <div><b>Quote age limit</b><strong>30 s</strong><small>Data freshness policy</small></div></section>
+    <section><h2>Orders by instrument and side</h2><p>Matched costs only; uncovered fills remain visible. Use one currency/multiplier convention per input dataset.</p>
+    <div class="tablebox"><table><thead><tr><th scope="col">Order ID</th><th scope="col">Instrument</th><th scope="col">Side</th><th scope="col">Coverage</th><th scope="col">Excluded</th><th scope="col">Weighted bps</th><th scope="col">Cost</th></tr></thead><tbody><tr><td>ORDER-ALPHA-01</td><td>XNSE:ALPHA</td><td>BUY</td><td>2/2</td><td>0</td><td>3.819</td><td>0.65</td></tr><tr><td>ORDER-ALPHA-02</td><td>XNSE:ALPHA</td><td>SELL</td><td>2/2</td><td>0</td><td>-2.499</td><td>-0.30</td></tr><tr><td>ORDER-BETA-01</td><td>XNSE:BETA</td><td>BUY</td><td>1/2</td><td>1</td><td>3.984</td><td>0.80</td></tr><tr><td>ORDER-DELTA-01</td><td>XNSE:DELTA</td><td>BUY</td><td>0/1</td><td>1</td><td>—</td><td>0.00</td></tr><tr><td>ORDER-GAMMA-01</td><td>XNSE:GAMMA</td><td>SELL</td><td>1/2</td><td>1</td><td>0.000</td><td>0.00</td></tr></tbody></table></div></section>
+    <section><h2>Fill-level evidence</h2><p id="legend">Reference = ask for buy, bid for sell. Red bars: adverse. Teal bars: favorable. Bps are printed numerically; bars show relative absolute magnitude within this report.</p>
+    <div class="filters"><label>Status <select id="status"><option value="">All</option><option value="MATCHED">Matched</option><option value="STALE_QUOTE">Stale quote</option><option value="NO_PRIOR_QUOTE">No prior quote</option></select></label>
+    <label>Side <select id="side"><option value="">Both</option><option value="BUY">Buy</option><option value="SELL">Sell</option></select></label><span id="count" role="status" aria-live="polite">9 fills shown</span></div>
+    <div class="tablebox"><table aria-describedby="legend"><thead><tr><th scope="col">Fill / Order</th><th scope="col">Instrument / Side</th><th scope="col">Fill timestamp &amp; price</th><th scope="col">Matched quote timestamp (UTC)</th><th scope="col">Reference / age</th><th scope="col">Quality</th><th scope="col">Slippage bps</th><th scope="col">Cost</th></tr></thead><tbody id="fills"><tr data-state="MATCHED" data-side="BUY">
+        <td><strong>A1</strong><br><span class="sub">ORDER-ALPHA-01</span></td>
+        <td>XNSE:ALPHA<br><strong>BUY</strong></td>
+        <td>2026-06-01T03:45:02+00:00<br><span class="sub">Qty 10 @ 100.20</span></td>
+        <td>2026-06-01T03:45:00+00:00<br><span class='sub'>bid 99.90 / ask 100.10</span></td><td>100.10<br><span class="sub">2.0 s old</span></td>
+        <td><span class="badge MATCHED">Matched</span><br><span class="sub">Included</span></td>
+        <td>9.990 <span class="track"><span class="bar adverse" style="width:100%"></span></span></td><td>1.00</td></tr><tr data-state="MATCHED" data-side="BUY">
+        <td><strong>A2</strong><br><span class="sub">ORDER-ALPHA-01</span></td>
+        <td>XNSE:ALPHA<br><strong>BUY</strong></td>
+        <td>2026-06-01T03:45:07+00:00<br><span class="sub">Qty 7 @ 100.10</span></td>
+        <td>2026-06-01T03:45:05+00:00<br><span class='sub'>bid 99.95 / ask 100.15</span></td><td>100.15<br><span class="sub">2.0 s old</span></td>
+        <td><span class="badge MATCHED">Matched</span><br><span class="sub">Included</span></td>
+        <td>-4.993 <span class="track"><span class="bar favorable" style="width:49%"></span></span></td><td>-0.35</td></tr><tr data-state="MATCHED" data-side="SELL">
+        <td><strong>A3</strong><br><span class="sub">ORDER-ALPHA-02</span></td>
+        <td>XNSE:ALPHA<br><strong>SELL</strong></td>
+        <td>2026-06-01T03:45:10+00:00<br><span class="sub">Qty 6 @ 99.90</span></td>
+        <td>2026-06-01T03:45:05+00:00<br><span class='sub'>bid 99.95 / ask 100.15</span></td><td>99.95<br><span class="sub">5.0 s old</span></td>
+        <td><span class="badge MATCHED">Matched</span><br><span class="sub">Included</span></td>
+        <td>5.003 <span class="track"><span class="bar adverse" style="width:50%"></span></span></td><td>0.30</td></tr><tr data-state="MATCHED" data-side="SELL">
+        <td><strong>A4</strong><br><span class="sub">ORDER-ALPHA-02</span></td>
+        <td>XNSE:ALPHA<br><strong>SELL</strong></td>
+        <td>2026-06-01T03:45:21+00:00<br><span class="sub">Qty 6 @ 100.20</span></td>
+        <td>2026-06-01T03:45:20+00:00<br><span class='sub'>bid 100.10 / ask 100.30</span></td><td>100.10<br><span class="sub">1.0 s old</span></td>
+        <td><span class="badge MATCHED">Matched</span><br><span class="sub">Included</span></td>
+        <td>-9.990 <span class="track"><span class="bar favorable" style="width:100%"></span></span></td><td>-0.60</td></tr><tr data-state="MATCHED" data-side="BUY">
+        <td><strong>B1</strong><br><span class="sub">ORDER-BETA-01</span></td>
+        <td>XNSE:BETA<br><strong>BUY</strong></td>
+        <td>2026-06-01T03:45:12+00:00<br><span class="sub">Qty 40 @ 50.22</span></td>
+        <td>2026-06-01T03:45:10+00:00<br><span class='sub'>bid 50.10 / ask 50.20</span></td><td>50.20<br><span class="sub">2.0 s old</span></td>
+        <td><span class="badge MATCHED">Matched</span><br><span class="sub">Included</span></td>
+        <td>3.984 <span class="track"><span class="bar adverse" style="width:39%"></span></span></td><td>0.80</td></tr><tr data-state="STALE_QUOTE" data-side="BUY">
+        <td><strong>B2</strong><br><span class="sub">ORDER-BETA-01</span></td>
+        <td>XNSE:BETA<br><strong>BUY</strong></td>
+        <td>2026-06-01T03:46:00+00:00<br><span class="sub">Qty 12 @ 50.25</span></td>
+        <td>2026-06-01T03:45:10+00:00<br><span class='sub'>bid 50.10 / ask 50.20</span></td><td>50.20<br><span class="sub">50.0 s old</span></td>
+        <td><span class="badge STALE_QUOTE">Stale quote</span><br><span class="sub">Excluded from cost</span></td>
+        <td>— </td><td>—</td></tr><tr data-state="NO_PRIOR_QUOTE" data-side="SELL">
+        <td><strong>G1</strong><br><span class="sub">ORDER-GAMMA-01</span></td>
+        <td>XNSE:GAMMA<br><strong>SELL</strong></td>
+        <td>2026-06-01T03:45:05+00:00<br><span class="sub">Qty 3 @ 120.05</span></td>
+        <td>No earlier quote</td><td>—<br><span class="sub">— s old</span></td>
+        <td><span class="badge NO_PRIOR_QUOTE">No prior quote</span><br><span class="sub">Excluded from cost</span></td>
+        <td>— </td><td>—</td></tr><tr data-state="MATCHED" data-side="SELL">
+        <td><strong>G2</strong><br><span class="sub">ORDER-GAMMA-01</span></td>
+        <td>XNSE:GAMMA<br><strong>SELL</strong></td>
+        <td>2026-06-01T03:45:13+00:00<br><span class="sub">Qty 5 @ 120.00</span></td>
+        <td>2026-06-01T03:45:10+00:00<br><span class='sub'>bid 120.00 / ask 120.20</span></td><td>120.00<br><span class="sub">3.0 s old</span></td>
+        <td><span class="badge MATCHED">Matched</span><br><span class="sub">Included</span></td>
+        <td>-0.000 <span class="track"><span class="bar adverse" style="width:0%"></span></span></td><td>-0.00</td></tr><tr data-state="NO_PRIOR_QUOTE" data-side="BUY">
+        <td><strong>M1</strong><br><span class="sub">ORDER-DELTA-01</span></td>
+        <td>XNSE:DELTA<br><strong>BUY</strong></td>
+        <td>2026-06-01T03:45:11+00:00<br><span class="sub">Qty 2 @ 16</span></td>
+        <td>No earlier quote</td><td>—<br><span class="sub">— s old</span></td>
+        <td><span class="badge NO_PRIOR_QUOTE">No prior quote</span><br><span class="sub">Excluded from cost</span></td>
+        <td>— </td><td>—</td></tr></tbody></table></div></section>
+    <footer>Standalone original engineering report. Source data, timestamps and FX/contract multipliers are user's responsibility. Not investment advice, an execution system, or an estimate of total trading costs.</footer></main><script>
+    (()=>{const status=document.getElementById('status'),side=document.getElementById('side'),rows=[...document.querySelectorAll('#fills tr')],count=document.getElementById('count');
+    function filter(){let shown=0;for(const row of rows){row.hidden=(status.value!==''&&row.dataset.state!==status.value)||(side.value!==''&&row.dataset.side!==side.value);if(!row.hidden)shown++;}count.textContent=shown+' of '+rows.length+' fills shown';}
+    status.addEventListener('change',filter);side.addEventListener('change',filter);})();
+    </script></body></html>

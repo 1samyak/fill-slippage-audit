@@ -1,0 +1,124 @@
+{
+  "max_age_seconds": 30,
+  "quotes": [
+    {
+      "symbol": "XNSE:ALPHA",
+      "timestamp": "2026-06-01T09:15:00+05:30",
+      "bid": "99.90",
+      "ask": "100.10"
+    },
+    {
+      "symbol": "XNSE:ALPHA",
+      "timestamp": "2026-06-01T09:15:05+05:30",
+      "bid": "99.95",
+      "ask": "100.15"
+    },
+    {
+      "symbol": "XNSE:ALPHA",
+      "timestamp": "2026-06-01T09:15:20+05:30",
+      "bid": "100.10",
+      "ask": "100.30"
+    },
+    {
+      "symbol": "XNSE:BETA",
+      "timestamp": "2026-06-01T09:15:00+05:30",
+      "bid": "49.95",
+      "ask": "50.05"
+    },
+    {
+      "symbol": "XNSE:BETA",
+      "timestamp": "2026-06-01T09:15:10+05:30",
+      "bid": "50.10",
+      "ask": "50.20"
+    },
+    {
+      "symbol": "XNSE:GAMMA",
+      "timestamp": "2026-06-01T09:15:10+05:30",
+      "bid": "120.00",
+      "ask": "120.20"
+    }
+  ],
+  "fills": [
+    {
+      "id": "A1",
+      "symbol": "XNSE:ALPHA",
+      "timestamp": "2026-06-01T09:15:02+05:30",
+      "side": "BUY",
+      "quantity": "10",
+      "price": "100.20",
+      "order_id": "ORDER-ALPHA-01"
+    },
+    {
+      "id": "A2",
+      "symbol": "XNSE:ALPHA",
+      "timestamp": "2026-06-01T09:15:07+05:30",
+      "side": "BUY",
+      "quantity": "7",
+      "price": "100.10",
+      "order_id": "ORDER-ALPHA-01"
+    },
+    {
+      "id": "A3",
+      "symbol": "XNSE:ALPHA",
+      "timestamp": "2026-06-01T09:15:10+05:30",
+      "side": "SELL",
+      "quantity": "6",
+      "price": "99.90",
+      "order_id": "ORDER-ALPHA-02"
+    },
+    {
+      "id": "A4",
+      "symbol": "XNSE:ALPHA",
+      "timestamp": "2026-06-01T09:15:21+05:30",
+      "side": "SELL",
+      "quantity": "6",
+      "price": "100.20",
+      "order_id": "ORDER-ALPHA-02"
+    },
+    {
+      "id": "B1",
+      "symbol": "XNSE:BETA",
+      "timestamp": "2026-06-01T09:15:12+05:30",
+      "side": "BUY",
+      "quantity": "40",
+      "price": "50.22",
+      "order_id": "ORDER-BETA-01"
+    },
+    {
+      "id": "B2",
+      "symbol": "XNSE:BETA",
+      "timestamp": "2026-06-01T09:16:00+05:30",
+      "side": "BUY",
+      "quantity": "12",
+      "price": "50.25",
+      "order_id": "ORDER-BETA-01"
+    },
+    {
+      "id": "G1",
+      "symbol": "XNSE:GAMMA",
+      "timestamp": "2026-06-01T09:15:05+05:30",
+      "side": "SELL",
+      "quantity": "3",
+      "price": "120.05",
+      "order_id": "ORDER-GAMMA-01"
+    },
+    {
+      "id": "G2",
+      "symbol": "XNSE:GAMMA",
+      "timestamp": "2026-06-01T09:15:13+05:30",
+      "side": "SELL",
+      "quantity": "5",
+      "price": "120.00",
+      "order_id": "ORDER-GAMMA-01"
+    },
+    {
+      "id": "M1",
+      "symbol": "XNSE:DELTA",
+      "timestamp": "2026-06-01T09:15:11+05:30",
+      "side": "BUY",
+      "quantity": "2",
+      "price": "16",
+      "order_id": "ORDER-DELTA-01"
+    }
+  ]
+}
