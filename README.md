@@ -2,11 +2,17 @@
 
 A fill can look expensive simply because the quote used for comparison arrived after it. This tool reads a set of executions and quote snapshots, matches each fill to the latest quote at or before its timestamp, and calculates spread-side slippage. A missing or stale quote is a coverage problem, not a zero-cost fill.
 
+![Synthetic execution report: six of nine fills matched, three excluded, 2.087 bps matched slippage.](example-preview.svg)
+
+[View the example report source](example-report.html) — download and open locally to interact with or view the complete report.
+
 ## Try the reports
 
 Run locally with Python 3.10 or newer; no packages or account setup are required.
 
 ```sh
+git clone https://github.com/1samyak/fill-slippage-audit.git
+cd fill-slippage-audit
 python tool.py example.json
 python tool.py scenario.json --html slippage-report.html
 python tool.py --quotes-csv quotes.csv --fills-csv fills.csv --html slippage-report.html
